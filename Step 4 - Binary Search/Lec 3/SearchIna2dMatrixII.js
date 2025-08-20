@@ -1,0 +1,22 @@
+class Solution {
+    searchMatrix(matrix, target) {
+         let n = matrix.length;
+    let m = matrix[0].length;
+    let row = 0;
+    let col = m - 1;
+
+    // Traverse the matrix from (0, m-1):
+    while (row < n && col >= 0) {
+        if (matrix[row][col] === target) return true;
+        else if (matrix[row][col] < target) row++;
+        else col--;
+    }
+    return false;
+    }
+}
+
+const sol = new Solution();
+console.log(sol.searchMatrix([[1, 3]], 3)); // true
+console.log(sol.searchMatrix([[1, 3]], 2)); // false
+console.log(sol.searchMatrix([[1, 3]], 1)); // true
+console.log(sol.searchMatrix([[1, 3]], 4)); // false
